@@ -1,87 +1,98 @@
-import React from "react";
-import rehanImg from "../assets/rehan.png";
+import { FiCode, FiSmartphone, FiLayers } from "react-icons/fi";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
-const About = () => {
-  return (
-    <section
-      id="about"
-      className="relative min-h-screen bg-gray-800 text-white flex items-center justify-center px-6 py-16 overflow-hidden"
-    >
-      {/* Floating Bubbles */}
-      <div className="absolute w-32 h-32 bg-cyan-500 rounded-full opacity-20 top-10 left-10 animate-bounce-slow"></div>
-      <div className="absolute w-24 h-24 bg-indigo-500 rounded-full opacity-25 bottom-10 right-20 animate-bounce-faster"></div>
-      <div className="absolute w-28 h-28 bg-pink-500 rounded-full opacity-20 top-1/3 right-1/4 animate-bounce-slower"></div>
-      <div className="absolute w-36 h-36 bg-purple-500 rounded-full opacity-15 bottom-1/4 left-1/3 animate-bounce-slow"></div>
-      <div className="absolute w-20 h-20 bg-cyan-400 rounded-full opacity-25 top-1/2 left-2/3 animate-bounce-faster"></div>
+const highlights = [
+  {
+    icon: FiCode,
+    title: "Scalable web apps",
+    text: "React.js and Next.js SPAs with REST API integration, TypeScript and clean state management (Context API, Zustand).",
+  },
+  {
+    icon: FiSmartphone,
+    title: "Cross-platform mobile",
+    text: "Offline-first Flutter and React Native apps with local SQLite storage, localization and performance in mind.",
+  },
+  {
+    icon: FiLayers,
+    title: "AI-assisted workflow",
+    text: "Prompt engineering with ChatGPT and Claude to speed up building, debugging and UI generation.",
+  },
+];
 
-      <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center md:items-start gap-10 relative z-10">
-        {/* Image */}
-        <div className="flex-shrink-0">
-          <img
-            src={rehanImg}
-            width={400}
-            height={600}
-            alt="Mohd Rehan Raza"
-            className="rounded-2xl shadow-lg border-4 border-cyan-500 hover:scale-105 transform transition duration-500"
-          />
-        </div>
+const education = [
+  {
+    title: "Bachelor of Computer Applications (BCA)",
+    place: "Dr. Ram Manohar Lohia Awadh University, Ayodhya",
+  },
+  {
+    title: "Senior Secondary (12th)",
+    place: "M Y Usmani Inter College, Utraula, Balrampur",
+  },
+  {
+    title: "Secondary (10th)",
+    place: "M Y Usmani Inter College, Utraula, Balrampur",
+  },
+];
 
-        {/* About Section */}
-        <div className="text-center md:text-left">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-cyan-400 animate-fadeIn">
-            About Me
-          </h2>
-          <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-6">
-            Hi, I’m{" "}
-            <span className="text-cyan-300 font-semibold">Mohd Rehan Raza</span>
-            , a{" "}
-            <span className="text-cyan-300 font-semibold">
-              Frontend Developer & AI Prompt Engineer
-            </span>{" "}
-            with <span className="text-cyan-300">2+ years</span> of
-            professional experience at{" "}
-            <span className="text-cyan-300 font-semibold">Noble Wave</span>{" "}
-            (Feb 2024 – Present).
+const About = () => (
+  <section id="about" className="border-y border-line bg-surface px-5 py-24 sm:px-8">
+    <div className="mx-auto max-w-6xl">
+      <SectionHeading eyebrow="About" title="A developer who cares about the details" />
+
+      <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
+          <p>
+            I'm <span className="font-semibold text-white">Mohd Rehan Raza</span>, a
+            Frontend &amp; Mobile Developer with{" "}
+            <span className="font-semibold text-white">3+ years</span> of experience
+            building with React.js, JavaScript and modern UI, now shipping
+            cross-platform apps with Flutter and React Native at{" "}
+            <span className="font-semibold text-white">Noble Wave</span> (Feb 2024 –
+            Present).
           </p>
-          <p className="text-lg md:text-xl text-gray-400 leading-relaxed mb-6">
-            I specialize in building scalable Single Page Applications (SPA) using
-            React.js, Next.js, and modern frontend technologies. My expertise includes
-            REST API integration, state management with Context API and Zustand, and
-            responsive design using Tailwind CSS and Material UI.
+          <p>
+            I've worked on scalable web and mobile applications, REST API integration,
+            offline-first local storage and performance optimization. I'm also skilled
+            in AI-assisted development and prompt engineering with tools like ChatGPT
+            and Claude.
           </p>
-          <p className="text-lg md:text-xl text-gray-400 leading-relaxed mb-6">
-            I am highly skilled in AI-assisted development and prompt engineering, leveraging Generative AI tools like ChatGPT and Claude AI to accelerate implementation, debug complex codebases, and optimize UI generation.
-          </p>
-          <p className="text-lg md:text-xl text-gray-400 leading-relaxed mb-6">
-            I focus on performance optimization through lazy loading and code splitting,
-            building reusable components, and delivering seamless user experiences.
-            I’m passionate about clean code, modern UI/UX design, and staying updated
-            with the latest frontend technologies.
-          </p>
-          <p className="text-lg md:text-xl text-gray-400 leading-relaxed">
-            🎓 I hold a Bachelor of Computer Applications (BCA) from{" "}
-            <span className="text-cyan-300 font-semibold">
-              Dr. Ram Manohar Lohia Awadh University, Ayodhya
-            </span>
-            .
-          </p>
+
+          <div className="pt-4">
+            <h3 className="mb-4 font-display text-sm font-medium uppercase tracking-[0.2em] text-white">
+              Education
+            </h3>
+            <ul className="space-y-4">
+              {education.map((e) => (
+                <li key={e.title} className="border-l-2 border-accent/50 pl-4">
+                  <p className="text-base font-semibold text-white">{e.title}</p>
+                  <p className="text-sm text-muted">{e.place}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+
+        <div className="space-y-4">
+          {highlights.map(({ icon: Icon, title, text }, i) => (
+            <Reveal
+              key={title}
+              delay={i * 100}
+              className="flex gap-4 rounded-2xl border border-line bg-ink p-5"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <Icon size={20} />
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-white">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-
-      {/* Tailwind Extra Animations */}
-      <style>
-        {`
-          .animate-bounce-slow { animation: bounce 6s infinite; }
-          .animate-bounce-slower { animation: bounce 8s infinite; }
-          .animate-bounce-faster { animation: bounce 3s infinite; }
-          @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-          }
-        `}
-      </style>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

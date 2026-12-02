@@ -27,7 +27,9 @@ Portfolio website built with React 19, Vite 7, and Tailwind CSS 4. Deployed to G
 - `Contact` - Contact form + info (email, phone, location)
 - `Footer` - Social links and copyright
 
-**Styling:** Tailwind CSS v4 via `@tailwindcss/vite` plugin. Custom animations defined inline via `<style>` tags in components (spin, bounce variants, blink, fadeIn).
+**Projects data:** All projects live in `src/data/projects.js` (title, category `Web`/`Mobile`, thumbnail import from `src/assets`, tags, `live`/`playStore`/`github` links; empty string hides a button). `Project.jsx` renders them with an All/Web/Mobile filter; `featured: true` makes a card full-width.
+
+**Styling:** Tailwind CSS v4 via `@tailwindcss/vite` plugin. Design tokens (colors `ink/surface/line/muted/accent`, fonts Inter + Space Grotesk) are in the `@theme` block of `src/index.css`, along with the `.reveal` scroll animation (driven by `Reveal.jsx` / `hooks/useReveal.js`) and `.text-gradient`. The skills section uses grouped chips (no percentage bars).
 
 **Routing:** Uses anchor links (`#home`, `#about`, etc.) for section navigation. Note: Header logo links to `/home` but no React Router is configured.
 

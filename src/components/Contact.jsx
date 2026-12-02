@@ -1,109 +1,92 @@
-import React from "react";
 import { FaGithub, FaLinkedin, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
+import Reveal from "./Reveal";
 
-const Contact = () => {
-  return (
-    <section
-      id="contact"
-      className="min-h-screen bg-[#0f172a] text-gray-200 flex items-center justify-center px-6 py-16 relative overflow-hidden"
-    >
-      {/* Floating Background Effects */}
-      <div className="absolute w-72 h-72 bg-indigo-500 rounded-full opacity-10 -bottom-20 -left-20 blur-3xl"></div>
-      <div className="absolute w-72 h-72 bg-pink-500 rounded-full opacity-10 -top-20 -right-20 blur-3xl"></div>
+const info = [
+  {
+    icon: FaEnvelope,
+    label: "Email",
+    value: "rraza9123@gmail.com",
+    href: "mailto:rraza9123@gmail.com",
+  },
+  {
+    icon: FaPhoneAlt,
+    label: "Phone",
+    value: "+91 8090670632",
+    href: "tel:+918090670632",
+  },
+  { icon: FaMapMarkerAlt, label: "Location", value: "New Delhi, India" },
+];
 
-      <div className="max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
-        {/* Left Side - Text & CTA */}
-        <div className="flex flex-col justify-center space-y-6">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 to-indigo-400 text-transparent bg-clip-text">
-            Let's Build Something Great Together!
-          </h2>
-          <p className="text-gray-400 text-lg leading-relaxed">
-            I am always open to discussing new projects, creative ideas, or opportunities to be part of your vision. 
-            Whether you are looking to build a high-performance web app, a dynamic mobile app, or integrate AI-assisted prompt engineering workflows, feel free to get in touch.
-          </p>
-          <div className="space-y-4 pt-4">
-            <div className="flex items-center gap-3">
-              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-400 text-sm font-semibold">⚡</span>
-              <p className="text-gray-300 font-medium">Scalable Frontend & Mobile Applications</p>
+const Contact = () => (
+  <section id="contact" className="relative overflow-hidden px-5 py-24 sm:px-8">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -bottom-40 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-accent-2/10 blur-[120px]"
+    />
+    <div className="relative mx-auto max-w-6xl">
+      <Reveal className="rounded-[2rem] border border-line bg-surface p-8 sm:p-12 lg:p-16">
+        <p className="font-display text-sm font-medium uppercase tracking-[0.25em] text-accent">
+          Contact
+        </p>
+        <h2 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+          Let's build something <span className="text-gradient">great together.</span>
+        </h2>
+        <p className="mt-5 max-w-2xl text-lg text-muted">
+          Open to new projects, ideas and opportunities. Whether it's a
+          high-performance web app, a mobile app or an AI-assisted workflow, get in touch.
+        </p>
+
+        <a
+          href="mailto:rraza9123@gmail.com"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-ink transition hover:brightness-110"
+        >
+          Say hello <FiArrowUpRight />
+        </a>
+
+        <div className="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-3">
+          {info.map(({ icon: Icon, label, value, href }) => (
+            <div key={label} className="flex items-center gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <Icon size={18} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
+                {href ? (
+                  <a href={href} className="break-words font-medium text-white hover:text-accent">
+                    {value}
+                  </a>
+                ) : (
+                  <p className="font-medium text-white">{value}</p>
+                )}
+              </div>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500/10 text-indigo-400 text-sm font-semibold">🚀</span>
-              <p className="text-gray-300 font-medium">AI-Assisted Development & Prompt Engineering</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="flex items-center justify-center w-8 h-8 rounded-full bg-pink-500/10 text-pink-400 text-sm font-semibold">💎</span>
-              <p className="text-gray-300 font-medium">Clean Code & Premium UI/UX Design</p>
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Right Side - Contact Cards */}
-        <div className="flex flex-col justify-center space-y-6">
-          <div className="bg-[#1e293b]/60 backdrop-blur-md p-6 rounded-2xl border border-gray-700/50 shadow-xl hover:border-cyan-500/30 transition duration-300 group">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition duration-300">
-                <FaEnvelope size={20} />
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Email Me</p>
-                <a href="mailto:rraza9123@gmail.com" className="text-base sm:text-lg font-bold text-white hover:text-cyan-400 transition break-all">
-                  rraza9123@gmail.com
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-[#1e293b]/60 backdrop-blur-md p-6 rounded-2xl border border-gray-700/50 shadow-xl hover:border-indigo-500/30 transition duration-300 group">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition duration-300">
-                <FaPhoneAlt size={18} />
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Call Me</p>
-                <a href="tel:+918090670632" className="text-base sm:text-lg font-bold text-white hover:text-indigo-400 transition">
-                  +91 8090670632
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-[#1e293b]/60 backdrop-blur-md p-6 rounded-2xl border border-gray-700/50 shadow-xl hover:border-pink-500/30 transition duration-300 group">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 group-hover:bg-pink-500 group-hover:text-white transition duration-300">
-                <FaMapMarkerAlt size={20} />
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Location</p>
-                <span className="text-base sm:text-lg font-bold text-white">
-                  New Delhi, India
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex items-center space-x-6 pt-4 justify-center md:justify-start">
-            <a
-              href="https://github.com/rehanraza788"
-              target="_blank"
-              rel="noreferrer"
-              className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 hover:scale-110 transition duration-300 shadow-md"
-            >
-              <FaGithub size={24} />
-            </a>
-            <a
-              href="https://linkedin.com/in/rehanraza"
-              target="_blank"
-              rel="noreferrer"
-              className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 hover:scale-110 transition duration-300 shadow-md"
-            >
-              <FaLinkedin size={24} />
-            </a>
-          </div>
+        <div className="mt-8 flex gap-3">
+          <a
+            href="https://github.com/rehanraza788"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent/50 hover:text-white"
+          >
+            <FaGithub size={20} />
+          </a>
+          <a
+            href="https://linkedin.com/in/rehanraza"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent/50 hover:text-white"
+          >
+            <FaLinkedin size={20} />
+          </a>
         </div>
-      </div>
-    </section>
-  );
-};
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default Contact;

@@ -1,133 +1,98 @@
 import { useState, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 
+const links = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skill", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "project", label: "Projects" },
+  { id: "contact", label: "Contact" },
+];
+
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [active, setActive] = useState("home");
 
-  // Track scroll position
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+      // Active section = last one whose top has passed 40% of the viewport
+      const line = window.innerHeight * 0.4;
+      let current = links[0].id;
+      for (const { id } of links) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
       }
+      setActive(current);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
     <header
-      className={`fixed w-full z-30 transition-all duration-500 ${
-        isScrolled
-          ? "bg-gradient-to-r from-purple-900 via-indigo-900 to-gray-900 shadow-lg"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-30 transition-all duration-300 ${
+        isScrolled || isOpen
+          ? "border-b border-line bg-ink/80 backdrop-blur-xl"
+          : "border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="text-2xl font-extrabold tracking-wide">
-            <a
-              href="/home"
-              className="bg-gradient-to-r from-yellow-400 to-pink-500 text-transparent bg-clip-text hover:from-pink-500 hover:to-yellow-400 transition-all duration-500"
-            >
-              Rehan<span className="text-white">Raza</span>
-            </a>
-          </div>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a
+          href="#home"
+          className="font-display text-xl font-bold tracking-tight text-white"
+        >
+          rehan<span className="text-accent">.</span>
+        </a>
 
-          {/* Desktop Menu */}
-          <nav className="hidden md:flex space-x-8">
-            <a href="#home" className="relative text-white font-medium group">
-              Home
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-500 transition-all group-hover:w-full"></span>
-            </a>
-            <a href="#about" className="relative text-white font-medium group">
-              About
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-500 transition-all group-hover:w-full"></span>
-            </a>
-            <a href="#skill" className="relative text-white font-medium group">
-              Skill
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-500 transition-all group-hover:w-full"></span>
-            </a>
-            <a href="#experience" className="relative text-white font-medium group">
-              Experience
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-500 transition-all group-hover:w-full"></span>
-            </a>
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          {links.map(({ id, label }) => (
             <a
-              href="#project"
-              className="relative text-white font-medium group"
+              key={id}
+              href={`#${id}`}
+              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
+                active === id
+                  ? "bg-white/10 text-white"
+                  : "text-muted hover:text-white"
+              }`}
             >
-              Project
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-500 transition-all group-hover:w-full"></span>
+              {label}
             </a>
-            <a
-              href="#contact"
-              className="relative text-white font-medium group"
-            >
-              Contact
-              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-500 transition-all group-hover:w-full"></span>
-            </a>
-          </nav>
+          ))}
+        </nav>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden text-white">
-            <button onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <FiX size={26} /> : <FiMenu size={26} />}
-            </button>
-          </div>
-        </div>
+        <button
+          className="text-white md:hidden"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+        </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
       {isOpen && (
-        <div className="md:hidden bg-gradient-to-b from-indigo-900 to-gray-900 px-6 pb-6 space-y-4 text-center">
-          <a
-            href="#home"
-            className="block text-white text-lg font-medium hover:text-yellow-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            Home
-          </a>
-          <a
-            href="#about"
-            className="block text-white text-lg font-medium hover:text-yellow-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            About
-          </a>
-          <a
-            href="#skill"
-            className="block text-white text-lg font-medium hover:text-yellow-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            Skill
-          </a>
-          <a
-            href="#experience"
-            className="block text-white text-lg font-medium hover:text-yellow-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            Experience
-          </a>
-          <a
-            href="#project"
-            className="block text-white text-lg font-medium hover:text-yellow-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            Project
-          </a>
-          <a
-            href="#contact"
-            className="block text-white text-lg font-medium hover:text-yellow-400 transition"
-            onClick={() => setIsOpen(false)}
-          >
-            Contact
-          </a>
-        </div>
+        <nav className="flex flex-col px-5 pb-5 md:hidden" aria-label="Mobile">
+          {links.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setIsOpen(false)}
+              className={`border-b border-line/60 py-3 text-lg font-medium ${
+                active === id ? "text-accent" : "text-white"
+              }`}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       )}
     </header>
   );
