@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FiArrowDownRight, FiDownload } from "react-icons/fi";
-import profileImg from "../assets/rehan.png";
+import profileImg from "../assets/rehan.webp";
 
 const roles = [
   "Frontend Developer",
@@ -99,7 +99,7 @@ function Home() {
             </a>
             <div className="flex items-center gap-2 pl-1">
               <a
-                href="https://github.com/rehanraza788"
+                href="https://github.com/rehanraza8090"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"

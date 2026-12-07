@@ -2,6 +2,7 @@ import rentivaImg from "../assets/rentiva.webp";
 import qaidaImg from "../assets/qaida.webp";
 import nobleSalahImg from "../assets/noble_salah.webp";
 import msdImg from "../assets/msd_project.jpg";
+import pdfWorkshopImg from "../assets/pdf_workshop.webp";
 
 // To add a project: drop a thumbnail in src/assets, import it above and add an
 // entry here. Leave `live`, `github` or `playStore` as "" to hide that button.
@@ -55,6 +56,19 @@ export const projects = [
     tags: ["React.js", "Responsive UI"],
     live: "",
     playStore: "",
-    github: "https://github.com/rehanraza788/",
+    github: "https://github.com/rehanraza8090/",
+  },
+  {
+    title: "PDF Workspace",
+    subtitle: "Online PDF and image tools",
+    category: "Web",
+    image: pdfWorkshopImg,
+    featured: true,
+    description:
+      "Browser-based PDF and image toolkit that runs entirely on your own device. Merge, edit, sign and OCR PDFs, and compress, resize and convert pictures, with no account, no upload and no watermarks.",
+    tags: ["Web App", "PDF Tools", "OCR", "Image Processing", "Privacy-first"],
+    live: "https://pdf-workshop.noble-wave.com/",
+    playStore: "",
+    github: "",
   },
 ];

@@ -146,7 +146,7 @@ const Project = () => {
         <Reveal className="mt-14 text-center text-muted">
           Want to see more?{" "}
           <a
-            href="https://github.com/rehanraza788"
+            href="https://github.com/rehanraza8090"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-accent underline-offset-4 hover:underline"

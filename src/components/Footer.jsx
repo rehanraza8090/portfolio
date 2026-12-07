@@ -8,7 +8,7 @@ const Footer = () => (
       </p>
       <div className="flex items-center gap-5 text-xl">
         <a
-          href="https://github.com/rehanraza788"
+          href="https://github.com/rehanraza8090"
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"

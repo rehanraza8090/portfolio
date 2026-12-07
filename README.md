@@ -2,7 +2,7 @@
 
 A premium, interactive personal portfolio website designed and built with **React 19**, **Vite 7**, and **Tailwind CSS v4** to showcase frontend development skills, professional work experience, and completed projects.
 
-Live Demo: [https://rehanraza788.github.io/portfolio](https://rehanraza788.github.io/portfolio)
+Live Demo: [https://rehanraza8090.github.io/portfolio](https://rehanraza8090.github.io/portfolio)
 
 ---
 
@@ -63,7 +63,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed (recommended version
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/rehanraza788/portfolio.git
+   git clone https://github.com/rehanraza8090/portfolio.git
    cd portfolio
    ```
 

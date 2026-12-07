@@ -66,7 +66,7 @@ const Contact = () => (
 
         <div className="mt-8 flex gap-3">
           <a
-            href="https://github.com/rehanraza788"
+            href="https://github.com/rehanraza8090"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
