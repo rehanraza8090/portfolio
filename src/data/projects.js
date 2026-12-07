@@ -1,7 +1,7 @@
-import rentivaImg from "../assets/rentiva.jpg";
-import qaidaImg from "../assets/qaida.jpg";
-import nobleSalahImg from "../assets/noble_salah_app.png";
-import msdImg from "../assets/msd project.jpg";
+import rentivaImg from "../assets/rentiva.webp";
+import qaidaImg from "../assets/qaida.webp";
+import nobleSalahImg from "../assets/noble_salah.webp";
+import msdImg from "../assets/msd_project.jpg";
 
 // To add a project: drop a thumbnail in src/assets, import it above and add an
 // entry here. Leave `live`, `github` or `playStore` as "" to hide that button.

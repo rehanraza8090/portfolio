@@ -47,9 +47,9 @@ const ProjectCard = ({ project, index }) => {
           src={image}
           alt={`${title} screenshot`}
           loading="lazy"
-          className={`h-56 w-full transition duration-700 group-hover:scale-105 sm:h-64 ${
-            featured ? "md:h-full md:min-h-[22rem]" : ""
-          } object-cover object-top`}
+          className={`aspect-[16/10] w-full transition duration-700 group-hover:scale-105 ${
+            featured ? "md:aspect-auto md:h-full md:min-h-[22rem]" : ""
+          } object-cover object-center`}
         />
         <div
           aria-hidden
@@ -88,7 +88,7 @@ const ProjectCard = ({ project, index }) => {
           <div className="mt-6 flex flex-wrap gap-2">
             {live && (
               <LinkBtn href={live} primary>
-                Live demo <FiArrowUpRight />
+                Website <FiArrowUpRight />
               </LinkBtn>
             )}
             {playStore && (
