@@ -29,12 +29,29 @@ const ProjectCard = ({ project, index }) => {
   const { title, subtitle, category, image, description, tags, live, playStore, github, featured } =
     project;
 
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--ry", `${(x - 0.5) * 8}deg`);
+    el.style.setProperty("--rx", `${(0.5 - y) * 8}deg`);
+    el.style.setProperty("--mx", `${x * 100}%`);
+    el.style.setProperty("--my", `${y * 100}%`);
+  };
+  const onLeave = (e) => {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
+  };
+
   return (
-    <Reveal
-      as="article"
-      delay={(index % 3) * 90}
-      className={`group flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent/40 ${
-        featured ? "md:col-span-2 md:flex-row" : ""
+    <Reveal delay={(index % 3) * 90} className={featured ? "md:col-span-2" : ""}>
+    <article
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className={`tilt-card group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface hover:border-accent/40 ${
+        featured ? "md:flex-row" : ""
       }`}
     >
       {/* Thumbnail */}
@@ -74,10 +91,11 @@ const ProjectCard = ({ project, index }) => {
         </p>
 
         <ul className="mt-5 flex flex-wrap gap-2">
-          {tags.map((t) => (
+          {tags.map((t, ti) => (
             <li
               key={t}
-              className="rounded-full border border-line bg-surface-2 px-3 py-1 text-xs text-muted"
+              style={{ "--i": ti }}
+              className="tag rounded-full border border-line bg-surface-2 px-3 py-1 text-xs text-muted"
             >
               {t}
             </li>
@@ -104,6 +122,7 @@ const ProjectCard = ({ project, index }) => {
           </div>
         )}
       </div>
+    </article>
     </Reveal>
   );
 };

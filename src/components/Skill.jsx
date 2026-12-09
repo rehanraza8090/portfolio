@@ -84,12 +84,37 @@ const groups = [
   },
 ];
 
+const all = groups.flatMap((g) => g.items);
+const rowA = all.filter((_, i) => i % 2 === 0);
+const rowB = all.filter((_, i) => i % 2 === 1);
+
+const MarqueeRow = ({ items, reverse }) => (
+  <div className={`marquee ${reverse ? "reverse" : ""}`} aria-hidden>
+    <div className="marquee-track">
+      {[...items, ...items].map(({ name, icon: Icon, color }, i) => (
+        <span
+          key={`${name}-${i}`}
+          className="flex shrink-0 items-center gap-2.5 rounded-full border border-line bg-surface px-5 py-3 text-sm font-medium text-white"
+        >
+          <Icon size={20} style={{ color }} />
+          {name}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
 const Skill = () => (
   <section id="skill" className="px-5 py-24 sm:px-8">
     <div className="mx-auto max-w-6xl">
       <SectionHeading eyebrow="Toolbox" title="Skills & technologies">
         The stack I reach for when building production web and mobile apps.
       </SectionHeading>
+
+      <div className="mb-10 space-y-3">
+        <MarqueeRow items={rowA} />
+        <MarqueeRow items={rowB} reverse />
+      </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         {groups.map((group, gi) => (
@@ -102,10 +127,11 @@ const Skill = () => (
               {group.title}
             </h3>
             <ul className="flex flex-wrap gap-3">
-              {group.items.map(({ name, icon: Icon, color }) => (
+              {group.items.map(({ name, icon: Icon, color }, ii) => (
                 <li
                   key={name}
-                  className="flex items-center gap-2.5 rounded-xl border border-line bg-surface-2 px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:border-accent/40"
+                  style={{ "--i": ii }}
+                  className="chip flex items-center gap-2.5 rounded-xl border border-line bg-surface-2 px-4 py-2.5 text-sm font-medium text-white transition hover:border-accent/40 hover:bg-surface"
                 >
                   <Icon size={18} style={{ color }} />
                   {name}
